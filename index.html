@@ -82,6 +82,24 @@
 
   .nav-links a:hover { color: var(--text); }
 
+  .lang-switcher { display: flex; gap: 0.3rem; }
+
+  .lang-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    padding: 0.22rem 0.5rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .lang-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+  .lang-btn.active { color: var(--accent); border-color: var(--accent); }
+
   /* HERO */
   .hero {
     min-height: 100vh;
@@ -863,19 +881,24 @@
 <nav>
   <div class="nav-logo">OG</div>
   <ul class="nav-links">
-    <li><a href="#">Головна</a></li>
-    <li><a href="#work">Роботи</a></li>
-    <li><a href="#contact">Контакт</a></li>
+    <li><a href="#" data-i18n="nav-home">Головна</a></li>
+    <li><a href="#work" data-i18n="nav-works">Роботи</a></li>
+    <li><a href="#contact" data-i18n="nav-contact">Контакт</a></li>
   </ul>
-  <a href="https://t.me/olegKG17" class="btn btn-primary" target="_blank">Написати</a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="ua">UA</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <a href="https://t.me/olegKG17" class="btn btn-primary" target="_blank" data-i18n="nav-cta">Написати</a>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
     <div class="r-name-block">
-      <span class="r-surname">Гайворонський</span>
-      <span class="r-name">Олег</span>
+      <span class="r-surname" data-i18n="surname">Гайворонський</span>
+      <span class="r-name" data-i18n="firstname">Олег</span>
       <span class="r-role">Motion Designer · Video Editor</span>
       <div class="r-contacts">
         <a href="https://t.me/olegKG17" class="r-contact-link" target="_blank">
@@ -892,23 +915,23 @@
     <div class="r-divider"></div>
 
     <div class="r-section">
-      <span class="r-label">Про мене</span>
-      <p class="r-text">Моушн-дизайнер та відеомонтажер, 30 років, Київ. За рік комерційної практики — понад 300 рекламних відео для клієнтів. Шукаю команду, де можна рости як фахівець.</p>
+      <span class="r-label" data-i18n="about-label">Про мене</span>
+      <p class="r-text" data-i18n="about-text">Моушн-дизайнер та відеомонтажер, 30 років, Київ. За рік комерційної практики — понад 300 рекламних відео для клієнтів. Шукаю команду, де можна рости як фахівець.</p>
     </div>
 
     <div class="r-section">
-      <span class="r-label">Досвід</span>
-      <p class="r-text">Фриланс · 2024 — сьогодні · рекламний контент, motion-графіка</p>
+      <span class="r-label" data-i18n="exp-label">Досвід</span>
+      <p class="r-text" data-i18n="exp-text">Фриланс · 2024 — сьогодні · рекламний контент, motion-графіка</p>
     </div>
 
     <div class="r-divider"></div>
 
     <div class="r-section">
-      <span class="r-label">Стек</span>
+      <span class="r-label" data-i18n="stack-label">Стек</span>
       <div class="stack-groups">
 
         <div class="stack-group">
-          <span class="stack-group-label">Відео</span>
+          <span class="stack-group-label" data-i18n="stack-video">Відео</span>
           <div class="icon-stack">
             <div class="icon-item"><img src="Icons/davinci-resolve.svg" alt="DaVinci Resolve"></div>
             <div class="icon-item"><img src="Icons/Cavalry.svg" alt="Cavalry"></div>
@@ -917,7 +940,7 @@
         </div>
 
         <div class="stack-group">
-          <span class="stack-group-label">Зображення</span>
+          <span class="stack-group-label" data-i18n="stack-image">Зображення</span>
           <div class="icon-stack">
             <div class="icon-item"><img src="Icons/Figma.svg" alt="Figma"></div>
             <div class="icon-item"><img src="Icons/Affinity.svg" alt="Affinity"></div>
@@ -939,17 +962,15 @@
     <div class="r-divider"></div>
 
     <div class="r-section">
-      <span class="r-label">Знання мов</span>
+      <span class="r-label" data-i18n="lang-label">Знання мов</span>
       <div class="r-lang-list">
-        <div class="r-lang-chip"><strong>UA</strong> · носій</div>
-        <div class="r-lang-chip"><strong>RU</strong> · носій</div>
-        <div class="r-lang-chip"><strong>EN</strong> · A2</div>
+        <div class="r-lang-chip"><strong>UA</strong><span data-i18n="lang-ua"> · носій</span></div>
+        <div class="r-lang-chip"><strong>RU</strong><span data-i18n="lang-ru"> · носій</span></div>
+        <div class="r-lang-chip"><strong>EN</strong><span data-i18n="lang-en"> · A2</span></div>
       </div>
     </div>
 
-    <a href="#work" class="btn btn-primary" style="align-self:flex-start; margin-top:0.5rem;">
-      Приклади робіт ↓
-    </a>
+    <a href="#work" class="btn btn-primary" style="align-self:flex-start; margin-top:0.5rem;" data-i18n="cta-btn">Приклади робіт ↓</a>
 
   </div>
   <div class="hero-right">
@@ -965,8 +986,8 @@
 
 <!-- WORK -->
 <section id="work">
-  <span class="section-label">Портфоліо</span>
-  <h2 class="section-title">Приклади робіт</h2>
+  <span class="section-label" data-i18n="work-label">Портфоліо</span>
+  <h2 class="section-title" data-i18n="work-title">Приклади робіт</h2>
   <!-- Вертикальні відео 9:16 -->
   <div class="work-grid-v">
 
@@ -975,7 +996,7 @@
         <iframe src="https://www.youtube.com/embed/VhaO-6NYlcY" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">EYWA — Агрегатор стартапів</div>
       </div>
     </div>
@@ -985,7 +1006,7 @@
         <iframe src="https://www.youtube.com/embed/VckQmCu5UtI" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Монтаж</span><span class="work-tag">AI</span><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="editing">Монтаж</span><span class="work-tag" data-tag="ai">AI</span><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">NutraHarmony — Vertical Video</div>
       </div>
     </div>
@@ -995,7 +1016,7 @@
         <iframe src="https://www.youtube.com/embed/3gAVgEmfHZ0" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Монтаж</span><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="editing">Монтаж</span><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">REELS #1 — My achievements</div>
       </div>
     </div>
@@ -1005,7 +1026,7 @@
         <iframe src="https://www.youtube.com/embed/b6OXPisN_vQ" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Монтаж</span><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="editing">Монтаж</span><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">Наталия Эллинас — Этикет</div>
       </div>
     </div>
@@ -1015,7 +1036,7 @@
         <iframe src="https://www.youtube.com/embed/Pl3CnhTvQ6I" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">DRIVIO — DMV Test</div>
       </div>
     </div>
@@ -1025,7 +1046,7 @@
         <iframe src="https://www.youtube.com/embed/rKWoV4PgEjQ" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Монтаж</span><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="editing">Монтаж</span><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">HeatHoody — MortalKombat</div>
       </div>
     </div>
@@ -1035,7 +1056,7 @@
         <iframe src="https://www.youtube.com/embed/b18iNBEPrmw" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Монтаж</span><span class="work-tag">AI</span><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="editing">Монтаж</span><span class="work-tag" data-tag="ai">AI</span><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">NutraHarmony — Video 2</div>
       </div>
     </div>
@@ -1050,7 +1071,7 @@
         <iframe src="https://www.youtube.com/embed/7VhAX3kk5vk" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">BetweenKeyFrames v1.0 — DaVinci Resolve</div>
       </div>
     </div>
@@ -1060,7 +1081,7 @@
         <iframe src="https://www.youtube.com/embed/Bg0KSkWDrVQ" frameborder="0" allowfullscreen></iframe>
       </div>
       <div class="work-info">
-        <div class="work-tags"><span class="work-tag">Моушн-графіка</span></div>
+        <div class="work-tags"><span class="work-tag" data-tag="motion">Моушн-графіка</span></div>
         <div class="work-title">SnapCar — Авто-аукціон</div>
       </div>
     </div>
@@ -1074,9 +1095,9 @@
 <div class="contact-section" id="contact">
   <div class="contact-inner">
     <div class="contact-text">
-      <span class="section-label">Контакт</span>
-      <h2 class="section-title">Готовий до роботи</h2>
-      <p class="contact-sub">Відкритий до пропозицій. Пишіть напряму — відповідаю швидко.</p>
+      <span class="section-label" data-i18n="contact-label">Контакт</span>
+      <h2 class="section-title" data-i18n="contact-title">Готовий до роботи</h2>
+      <p class="contact-sub" data-i18n="contact-sub">Відкритий до пропозицій. Пишіть напряму — відповідаю швидко.</p>
     </div>
     <div class="contact-links">
       <a href="https://t.me/olegKG17" class="contact-link" target="_blank">
@@ -1099,5 +1120,80 @@
 
 
 
+<script>
+const i18n = {
+  ua: {
+    'nav-home':'Головна','nav-works':'Роботи','nav-contact':'Контакт','nav-cta':'Написати',
+    'surname':'Гайворонський','firstname':'Олег',
+    'about-label':'Про мене',
+    'about-text':'Моушн-дизайнер та відеомонтажер, 30 років, Київ. За рік комерційної практики — понад 300 рекламних відео для клієнтів. Шукаю команду, де можна зростати як фахівець.',
+    'exp-label':'Досвід',
+    'exp-text':'Фриланс · 2024 — сьогодні · рекламний контент, motion-графіка',
+    'stack-label':'Стек','stack-video':'Відео','stack-image':'Зображення',
+    'lang-label':'Знання мов','lang-ua':' · носій','lang-ru':' · носій','lang-en':' · A2',
+    'cta-btn':'Приклади робіт ↓',
+    'work-label':'Портфоліо','work-title':'Приклади робіт',
+    'contact-label':'Контакт','contact-title':'Готовий до роботи',
+    'contact-sub':'Відкритий до пропозицій. Пишіть напряму — відповідаю швидко.'
+  },
+  ru: {
+    'nav-home':'Главная','nav-works':'Работы','nav-contact':'Контакт','nav-cta':'Написать',
+    'surname':'Гайворонский','firstname':'Олег',
+    'about-label':'Обо мне',
+    'about-text':'Моушн-дизайнер и видеомонтажёр, 30 лет, Киев. За год коммерческой практики — более 300 рекламных видео для клиентов. Ищу команду, где можно расти как специалист.',
+    'exp-label':'Опыт',
+    'exp-text':'Фриланс · 2024 — сегодня · рекламный контент, motion-графика',
+    'stack-label':'Стек','stack-video':'Видео','stack-image':'Изображения',
+    'lang-label':'Знание языков','lang-ua':' · носитель','lang-ru':' · носитель','lang-en':' · A2',
+    'cta-btn':'Примеры работ ↓',
+    'work-label':'Портфолио','work-title':'Примеры работ',
+    'contact-label':'Контакт','contact-title':'Открыт к работе',
+    'contact-sub':'Открыт к предложениям. Пишите напрямую — отвечаю быстро.'
+  },
+  en: {
+    'nav-home':'Home','nav-works':'Works','nav-contact':'Contact','nav-cta':'Message',
+    'surname':'Haivoronskyi','firstname':'Oleh',
+    'about-label':'About',
+    'about-text':'Motion designer & video editor, 30, Kyiv. Over 300 commercial videos delivered in one year of freelance practice. Looking for a team where I can grow professionally.',
+    'exp-label':'Experience',
+    'exp-text':'Freelance · 2024 — present · commercial content, motion graphics',
+    'stack-label':'Stack','stack-video':'Video','stack-image':'Design',
+    'lang-label':'Languages','lang-ua':' · native','lang-ru':' · native','lang-en':' · A2',
+    'cta-btn':'View Works ↓',
+    'work-label':'Portfolio','work-title':'Selected Works',
+    'contact-label':'Contact','contact-title':'Available for Work',
+    'contact-sub':'Open to opportunities. Reach out directly — I respond quickly.'
+  }
+};
+
+const tagI18n = {
+  motion: { ua:'Моушн-графіка', ru:'Моушн-графика', en:'Motion Graphics' },
+  editing: { ua:'Монтаж', ru:'Монтаж', en:'Editing' },
+  ai:      { ua:'AI', ru:'AI', en:'AI' }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = i18n[lang][el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-tag]').forEach(el => {
+    const t = tagI18n[el.dataset.tag];
+    if (t) el.textContent = t[lang];
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+  localStorage.setItem('lang', lang);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+  setLang(localStorage.getItem('lang') || 'ua');
+});
+</script>
 </body>
 </html>
